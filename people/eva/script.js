@@ -1,10 +1,20 @@
 // Кнопка «Назад» (фолбэк на прокрутку к началу)
 (function () {
   const btn = document.getElementById("nav-back");
-  if (!btn) return;
-  btn.addEventListener("click", () => {
-    if (history.length > 1) history.back();
-    else window.scrollTo({ top: 0, behavior: "smooth" });
+  if (!btn || !(btn instanceof HTMLElement)) return;
+  const fallbackHref = "../../index.html#team";
+
+  if (btn instanceof HTMLAnchorElement) {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.location.assign(btn.href || fallbackHref);
+    });
+    return;
+  }
+
+  btn.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.location.assign(fallbackHref);
   });
 })();
 
